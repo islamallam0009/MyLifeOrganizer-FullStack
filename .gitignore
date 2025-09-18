@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.pdb
+*.obj
+bin/
+obj/
+
+# NuGet
+*.nupkg
+*.cache
+packages/
+
+# Project files
+.env
+.DS_Store
+*.sln
+*.csproj
+
+# User-specific files
+_ReSharper.*/
+[Pp]ublish/

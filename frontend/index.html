@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeTask</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <h1> LifeTask</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" data-section="tasks" class="active"><i class="fas fa-tasks"></i> المهام</a>
+                <a href="#" data-section="expenses"><i class="fas fa-wallet"></i> المصاريف</a>
+                <a href="#" data-section="prayers"><i class="fas fa-mosque"></i> الصلاة</a>
+                <a href="#" data-section="quran"><i class="fas fa-book-quran"></i> القرآن</a>
+                <a href="#" data-section="achievements"><i class="fas fa-trophy"></i> الإنجازات</a>
+                
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>لوحة التحكم</h1>
+            </header>
+            
+            <section id="tasks" class="content-section active">
+                <h2>جدول المهام</h2>
+                <button id="addTaskBtn" class="add-btn"><i class="fas fa-plus"></i> إضافة مهمة</button>
+
+                <form id="taskForm" class="task-form hidden">
+                    <h3>مهمة جديدة</h3>
+                    <div class="form-group">
+                        <label for="taskTitle">عنوان المهمة</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDesc">الوصف</label>
+                        <textarea id="taskDesc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDueDate">تاريخ الانتهاء</label>
+                        <input type="date" id="taskDueDate" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">حفظ</button>
+                        <button type="button" class="cancel-btn">إلغاء</button>
+                    </div>
+                </form>
+
+                <div class="tasks-container">
+                    </div>
+            </section>
+
+            <section id="expenses" class="content-section">
+                <h2>جدول المصاريف</h2>
+                <button id="addExpenseBtn" class="add-btn"><i class="fas fa-plus"></i> إضافة مصروف</button>
+
+                <form id="expenseForm" class="expense-form hidden">
+                    <h3>مصروف جديد</h3>
+                    <div class="form-group">
+                        <label for="expenseAmount">المبلغ</label>
+                        <input type="number" id="expenseAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseCategory">الفئة</label>
+                        <input type="text" id="expenseCategory" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDate">التاريخ</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expenseDesc">الوصف</label>
+                        <textarea id="expenseDesc" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">حفظ</button>
+                        <button type="button" class="cancel-btn">إلغاء</button>
+                    </div>
+                </form>
+
+                <div class="expenses-container">
+                    </div>
+            </section>
+
+            <section id="prayers" class="content-section">
+                <h2>جدول الصلاة</h2>
+                <div class="prayers-container">
+                    </div>
+                <div class="daily-devotions-container">
+                    </div>
+            </section>
+
+            <section id="quran" class="content-section">
+                <h2>جدول القرآن</h2>
+                <div class="quran-toolbar">
+                    <button id="addQuranRecordBtn" class="add-btn"><i class="fas fa-plus"></i> إضافة سجل جديد</button>
+                </div>
+                
+
+                <form id="quranForm" class="quran-form hidden">
+                    <h3>سجل جديد</h3>
+                    <div class="form-group">
+                        <label for="surahName">اسم السورة</label>
+                        <input type="text" id="surahName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="juzNumber">رقم الجزء (جُزء)</label>
+                        <input type="number" id="juzNumber">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label for="isMemorized">تم الحفظ؟</label>
+                        <input type="checkbox" id="isMemorized">
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label for="isCompleted">تمت القراءة؟</label>
+                        <input type="checkbox" id="isCompleted">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">حفظ</button>
+                        <button type="button" class="cancel-btn">إلغاء</button>
+                    </div>
+                </form>
+
+                <div class="quran-container">
+                    </div>
+
+                <hr>
+
+                <div class="quran-reader">
+                    <h3>قراءة القرآن</h3>
+                    <div class="form-group">
+                        <label for="surahSelector">اختر سورة للقراءة:</label>
+                        <select id="surahSelector" class="surah-select"></select>
+                    </div>
+                    <div class="reader-iframe-container">
+                        <iframe id="quranReaderFrame" src="" frameborder="0"></iframe>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="achievements" class="content-section">
+                <h2>جدول الإنجازات</h2>
+                <button id="addAchievementBtn" class="add-btn"><i class="fas fa-plus"></i> إضافة إنجاز</button>
+
+                <form id="achievementForm" class="achievement-form hidden">
+                    <h3>إنجاز جديد</h3>
+                    <div class="form-group">
+                        <label for="achievementTitle">عنوان الإنجاز</label>
+                        <input type="text" id="achievementTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementDesc">الوصف</label>
+                        <textarea id="achievementDesc" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateAchieved">تاريخ الإنجاز</label>
+                        <input type="date" id="dateAchieved" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">حفظ</button>
+                        <button type="button" class="cancel-btn">إلغاء</button>
+                    </div>
+                </form>
+
+                <div class="achievements-container">
+                    </div>
+            </section>
+            
+      
+        </main>
+        
+    </div>
+
+
+    <script src="js/main.js"></script>
+
+    
+    
+</body>
+</html>

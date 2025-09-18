@@ -1,0 +1,559 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --background-light: #f4f7f6;
+    --card-bg: #ffffff;
+    --border-radius: 10px;
+    --sidebar-width: 250px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--background-light);
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    text-align: right;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--card-bg);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+    color: #333;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    text-decoration: none;
+    color: #555;
+    border-radius: var(--border-radius);
+    transition: background-color 0.2s, color 0.2s;
+    margin-bottom: 0.5rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.nav-links a i {
+    margin-left: 15px;
+    font-size: 1.2rem;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #222;
+}
+
+.content-section {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.add-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.add-btn:hover {
+    background-color: #0056b3;
+}
+
+.add-btn i {
+    margin-left: 10px;
+}
+
+.task-form, .expense-form, .quran-form, .achievement-form {
+    background-color: #f4f7f6;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.task-form.hidden, .expense-form.hidden, .quran-form.hidden, .achievement-form.hidden {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.surah-select {
+    width: 90%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    direction: rtl;
+    resize: vertical;
+}
+
+.form-group.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group.checkbox-group input[type="checkbox"] {
+    width: auto;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.save-btn {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.cancel-btn {
+    background-color: #ccc;
+    color: #333;
+}
+
+.tasks-container, .expenses-container, .prayers-container, .quran-container, .achievements-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.task-card, .expense-card, .quran-card, .achievement-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.task-card:hover, .expense-card:hover, .quran-card:hover, .achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+.task-card.completed {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    text-decoration: line-through;
+    color: #666;
+}
+
+.task-card.completed h3,
+.task-card.completed p {
+    color: #666;
+}
+
+.task-footer, .quran-actions, .achievement-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.prayer-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.prayer-card:hover {
+    transform: translateY(-5px);
+}
+
+.prayer-card h3 {
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.prayer-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.prayer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #7f8c8d;
+    transition: color 0.2s;
+}
+
+.prayer-item .fas {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    color: #bdc3c7;
+    transition: color 0.3s ease;
+}
+
+.prayer-item.completed {
+    color: #27ae60;
+}
+
+.prayer-item.completed .fas {
+    color: #27ae60;
+}
+
+/* تنسيقات الأنشطة اليومية */
+.daily-devotions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.devotion-item {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.devotion-item.completed {
+    background-color: #d4edda;
+}
+
+.devotion-item i {
+    color: #ddd;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.devotion-item.completed i {
+    color: #28a745;
+}
+
+.daily-tip {
+    background-color: #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.daily-tip h4 {
+    margin-top: 0;
+    font-weight: bold;
+}
+
+
+.quran-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.quran-card:hover {
+    transform: translateY(-5px);
+}
+
+.quran-actions, .achievement-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.quran-reader {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-top: 2rem;
+}
+
+.reader-iframe-container {
+    position: relative;
+    width: 100%;
+    padding-top: 141.42%;
+    overflow: hidden;
+}
+
+#quranReaderFrame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+}
+
+#achievements {
+    background-color: #f7f7f7;
+}
+
+.achievements-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.achievement-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--main-color);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+}
+
+.achievement-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.25rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.achievement-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.achievement-card .date {
+    display: block;
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 10px;
+}
+
+.achievement-card .achievement-actions {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+}
+
+.achievement-card .edit-btn,
+.achievement-card .delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.achievement-card .delete-btn {
+    color: #dc3545; /* لون أحمر للحذف */
+}
+
+.achievement-card .edit-btn:hover,
+.achievement-card .delete-btn:hover {
+    opacity: 1;
+}
+
+
+.achievement-form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.achievement-form h3 {
+    text-align: center;
+    color: var(--main-color);
+}
+
+.achievement-form .form-group {
+    margin-bottom: 15px;
+}
+
+.achievement-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.achievement-form input[type="text"],
+.achievement-form textarea,
+.achievement-form input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.achievement-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.achievement-form .save-btn,
+.achievement-form .cancel-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+}
+
+.achievement-form .save-btn {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+.achievement-form .cancel-btn {
+    background-color: #ccc;
+    color: #333;
+}
+.progress-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin-top: 10px;
+    height: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0; 
+    transition: width 0.5s ease-in-out;
+    position: relative;
+}
+
+.progress-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: #333;
+    font-size: 0.8rem;
+    line-height: 20px;
+}

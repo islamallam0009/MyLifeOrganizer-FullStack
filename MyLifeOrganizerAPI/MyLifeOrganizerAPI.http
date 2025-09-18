@@ -1,0 +1,6 @@
+@MyLifeOrganizerAPI_HostAddress = http://localhost:5020
+
+GET {{MyLifeOrganizerAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
